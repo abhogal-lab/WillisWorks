@@ -185,7 +185,7 @@ details .body { border-top: 1px solid var(--line); margin-top: 8px; padding-top:
 .row.compact { grid-template-columns: 190px 1fr 56px; }
 .row output.blank { color: transparent; }
 .controlSubhead { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 900; margin: 3px 0px -2px; }
-.exportButtons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+.exportButtons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 7px; }
 .exportButtons button { border: 1px solid var(--line); background: rgb(248, 251, 251); border-radius: 8px; padding: 7px 5px; font-size: 9px; font-weight: 800; color: var(--ink); }
 #pressureOverlay text { font-family: Consolas, monospace; font-size: 9.5px; font-weight: 850; paint-order: stroke; stroke: rgb(255, 255, 255); stroke-width: 2.3px; stroke-opacity: 0.95; }
 #pressureOverlay circle { stroke: rgb(255, 255, 255); stroke-width: 1.5; }
@@ -1185,7 +1185,7 @@ details .body { border-top: 1px solid var(--line); margin-top: 8px; padding-top:
 
       <div class="exportCard">
         <div class="exportHead"><h3>Export current state</h3><small style="color:var(--muted);font-size:8px">Current slider-defined state</small></div>
-        <div class="exportButtons"><button id="exportPNG">Map PNG</button><button id="exportCSV">Results CSV</button><button id="exportJSON">Model JSON</button></div>
+        <div class="exportButtons"><button id="exportPNG">Map PNG</button><button id="exportDerdeynPNG">Failure model PNG</button><button id="exportCSV">Results CSV</button><button id="exportJSON">Model JSON</button></div>
       </div></div>
       <div class="sidePanel licensePanel" data-side-panel="license">
         <div class="licenseCard">
@@ -2875,7 +2875,27 @@ function inlineSVGStyles(original,clone){
   originals.forEach((el,i)=>{const computed=getComputedStyle(el);for(const p of properties)copies[i].style.setProperty(p,computed.getPropertyValue(p));copies[i].style.animation='none';});
   return clone;
 }
-function exportPNG(){captureState();const svg=document.querySelector('.brain svg'),clone=svg.cloneNode(true),styled=inlineSVGStyles(svg,clone),xml=new XMLSerializer().serializeToString(styled),blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),vb=svg.viewBox.baseVal,scale=2;canvas.width=Math.round(vb.width*scale);canvas.height=Math.round(vb.height*scale);const ctx=canvas.getContext('2d');ctx.fillStyle='#f7fbfc';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);canvas.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='cow_perfusion_map.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),500);},'image/png');};img.onerror=()=>{URL.revokeObjectURL(url);alert('The map image could not be exported in this browser.');};img.src=url;}
+function exportSVGPNG(svg,filename,background,label){
+  const visibility=svg.style.visibility;
+  let styled;
+  try{
+    // Response panels can be hidden while their export buttons remain available.
+    svg.style.visibility='visible';
+    styled=inlineSVGStyles(svg,svg.cloneNode(true));
+  }finally{svg.style.visibility=visibility;}
+  const xml=new XMLSerializer().serializeToString(styled),blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{
+    const canvas=document.createElement('canvas'),vb=svg.viewBox.baseVal,scale=2;canvas.width=Math.round(vb.width*scale);canvas.height=Math.round(vb.height*scale);
+    const ctx=canvas.getContext('2d');ctx.fillStyle=background;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);
+    canvas.toBlob(b=>{
+      if(!b){alert('The '+label+' image could not be exported in this browser.');return;}
+      const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),500);
+    },'image/png');
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('The '+label+' image could not be exported in this browser.');};img.src=url;
+}
+function exportPNG(){captureState();exportSVGPNG(document.querySelector('.brain svg'),'cow_perfusion_map.png','#f7fbfc','map');}
+function exportDerdeynPNG(){captureState();updateDerdeyn(currentResult);exportSVGPNG($('derdynSvg'),'willisworks_hemodynamic_failure.png','#fbfcfd','hemodynamic failure model');}
 
 
 // main.js
@@ -2930,7 +2950,7 @@ function updateAnatomyImage(){
 $('anatomySelect').addEventListener('change',updateAnatomyImage);
 updateAnatomyImage();
 
-$('saveA').addEventListener('click',()=>{savedA=captureState();renderCompare();});$('saveB').addEventListener('click',()=>{savedB=captureState();renderCompare();});$('clearCompare').addEventListener('click',()=>{savedA=savedB=null;renderCompare();});$('exportPNG').addEventListener('click',exportPNG);$('exportCSV').addEventListener('click',exportCSV);$('exportJSON').addEventListener('click',exportJSON);
+$('saveA').addEventListener('click',()=>{savedA=captureState();renderCompare();});$('saveB').addEventListener('click',()=>{savedB=captureState();renderCompare();});$('clearCompare').addEventListener('click',()=>{savedA=savedB=null;renderCompare();});$('exportPNG').addEventListener('click',exportPNG);$('exportDerdeynPNG').addEventListener('click',exportDerdeynPNG);$('exportCSV').addEventListener('click',exportCSV);$('exportJSON').addEventListener('click',exportJSON);
 $('clearRetainedLesions').addEventListener('click',()=>{params.additionalLesions={};updateUI(true);});
 $('presetSelect').addEventListener('change',e=>{if(e.target.value!=='custom')applyPreset(e.target.value);});
 $('basicBtn').addEventListener('click',()=>{advanced=false;$('app').classList.remove('advanced');$('basicBtn').classList.add('active');$('advancedBtn').classList.remove('active');scheduleViewerHeightSync();});$('advancedBtn').addEventListener('click',()=>{advanced=true;$('app').classList.add('advanced');$('advancedBtn').classList.add('active');$('basicBtn').classList.remove('active');scheduleViewerHeightSync();});
