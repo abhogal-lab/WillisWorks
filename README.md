@@ -36,46 +36,6 @@ WillisWorks is a transparent conceptual laboratory for exploring how arterial an
 
 **WillisWorks is a work in progress. Parameters may still be optimized and outputs should not be considered as accurate representations of physiology. This is intended as a conceptual tool only**
 
-## Source, build and checks
-
-The editable application lives in `src/`: HTML template, shared CSS,
-six JavaScript modules and local image assets. The numerical model is in
-`src/model.js`; UI rendering, simulations and exports have separate modules.
-Build outputs `docs/index.html` for GitHub Pages, `WillisWorks.html` for
-download, and a root `index.html` for local preview. All three are identical
-standalone, offline files. Edit the source files, then rebuild; direct edits
-to generated HTML will be overwritten. No packages or external runtime assets
-are required.
-
-```sh
-npm run build
-npm test
-```
-
-Node 18+ is sufficient for building and model tests. The optional
-`scripts/browser-qa.cjs` uses Node 22+ and an isolated local Chrome debugging
-session on port 9337; it verifies desktop/mobile rendering, both metabolic
-models, CO₂ curves, bidirectional collateral animation and image assets.
-It writes screenshots and its report to `artifacts/`.
-
-The source-pressure solver uses bounded Newton steps with backtracking and a
-bracketed coordinate fallback, checks a 10⁻⁵ mmHg residual, and exports its
-convergence diagnostics. Arteriolar iterations require two consecutive
-resistance changes below 10⁻⁵, with a 256-iteration safety limit. Tissue
-outflows close when distal pressure is below local outflow pressure, preventing
-reverse injection from a tissue sink. A visible status message flags failed
-convergence or flow-balance checks instead of silently presenting a stable result.
-
-Manual edits pause progression and retain the displayed disease, additional
-tandem lesions and autoregulatory profile. A note exposes retained lesions and
-provides a clear action. Presets restore a full, reproducible parameter set.
-Snapshots/CSV/JSON use the displayed effective CO₂ and state; JSON schema 2
-adds diagnostics and explicit current/reference reserve fields. PNG exports
-preserve the visible SVG styles.
-
-The five anatomical reference images use WebP at their original resolution;
-brain masks retain lossless PNG. Both HTML entry points remain self-contained.
-
 ## How to use this manual
 This document is both a user guide and a model specification. It follows
 the equations and constants implemented in WillisWorks v1.5. The goal
