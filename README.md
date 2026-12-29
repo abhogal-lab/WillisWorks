@@ -1,7 +1,7 @@
 ---
 title: "WillisWorks User and Physiological Model Manual"
-version: "1.5"
-date: "October 2026"
+version: "2.0"
+date: "December 2026"
 authors:
   - "Alex A. Bhogal"
   - "Markus Fahlström"
@@ -18,15 +18,17 @@ license: "GPL-3.0-or-later"
 ## Please let me know if there are issues or suggestions for improvement - via the issues tab or email @ a.bhogal (at) umcutrecht.nl
 
 
-## Simply download the WillisWorks.html file and open it in any broswer - or launch using the button below
+## [Download WillisWorks.html](https://github.com/abhogal-lab/WillisWorks/raw/refs/heads/main/WillisWorks.html) and open it in your browser, or launch it below
 
 [![Launch WillisWorks](https://img.shields.io/badge/Launch-WillisWorks-16856d?style=for-the-badge)](https://abhogal-lab.github.io/WillisWorks/index.html)
+
+**New in 2.0** · WillisWorks opens in **3D territories**. Drag to rotate, scroll to zoom, or click the inset to switch to **Glass brain**. Turn on **3D vessels** to see simulated blood flow through the arteries and active collateral pathways.
 
 [![Star me if you like me](https://img.shields.io/github/stars/abhogal-lab/WillisWorks?style=for-the-badge&logo=github&label=Star%20me%20if%20you%20like%20me&color=16856d)](https://github.com/abhogal-lab/WillisWorks)
 
 ## User and Physiological Model Manual
 
-**Version 1.5 · October 2026**  
+**Version 2.0 · December 2026**<br>
 Interactive cerebral hemodynamics teaching simulator  
 Software conceptualized by **Alex A. Bhogal** and **Markus Fahlström** with some help from our intern **openAI**
 
@@ -38,7 +40,7 @@ WillisWorks is a transparent conceptual laboratory for exploring how arterial an
 
 ## How to use this manual
 This document is both a user guide and a model specification. It follows
-the equations and constants implemented in WillisWorks v1.5. The goal
+the equations and constants implemented in WillisWorks v2.0. The goal
 is to let a reader understand what each control changes, why an output
 moves, and which parts of that response are established physiology
 versus educational calibration.
@@ -47,11 +49,11 @@ versus educational calibration.
 
 ### Model description
 The numerical model contains eight tissue beds: bilateral ACA, MCA, PCA
-and vertebrobasilar (VB) territories. The brain image paints six
-cortical territories. The Model panel combines L VB and R VB into one
+and vertebrobasilar (VB) territories. The 3D view shows all eight territories.
+The glass brain shows the six cortical territories. The Model panel combines L VB and R VB into one
 full-width row and shows their individual values when they differ. Staging,
 Dynamics, timelines, comparison tables and exports retain the two distinct
-VB beds. Neither VB bed is painted on the brain panel.
+VB beds.
 
 ## Contents
 
@@ -453,10 +455,10 @@ resting collateral flow must remain available to be redistributed.
 The complete-circle teaching defaults now set ACom capacity to 90% and both
 PCom capacities to 85%. This makes resting cross-feed and its loss under a
 strong CO₂ challenge visible in severe ICA disease. The **ICA collateral
-steal** preset uses 85% left ICA narrowing, PaCO₂ 65 mmHg and slightly more
+steal** preset uses 85% left ICA narrowing, PaCO₂ 52 mmHg and slightly more
 open communicating routes. In the default model, its left MCA flow falls
-from about 47 to 33 mL/100 g/min while right MCA flow rises from 50 to 72;
-left PCom support and basilar contribution to left MCA both decline. These
+from about 47 to 34 mL/100 g/min while right MCA flow rises from 50 to 71.
+Left PCom support and basilar contribution to left MCA both decline. These
 are intentionally illustrative outputs, not patient-specific predictions.
 In an [ASL challenge study of symptomatic ICA disease](https://pubmed.ncbi.nlm.nih.gov/30389512/),
 steal was observed in 8 of 38 patients; its presence and extent varied with
@@ -831,13 +833,13 @@ _Controls are grouped by the mechanism they modify. Defaults and exact ranges ar
 |                                |                                                                                            |
 |--------------------------------|--------------------------------------------------------------------------------------------|
 | **Control**                    | **Function**                                                                               |
-| **Map metric and palette**     | Colours six cortical territories; always read the colourbar.                               |
+| **Map metric and palette**     | Sets the metric and colour scale for both brain views. Read the colourbar for units.       |
 | **Preset state**               | Loads a complete teaching state; manual edits change it to Custom.                         |
 | **Model / Staging / Dynamics** | Switches fixed-height right-panel representations.                                         |
 | **Dynamics View**              | Selects autoregulation, Suzuki, stenosis or oxygen series independently of the simulation. |
 | **Dynamics Metric**            | Selects CBF, OEF, CMRO₂, reserve, pressure or mitochondrial PO₂ proxy.                    |
 | **Save state A / B**           | Stores two current states in browser memory for comparison.                                |
-| **PNG / CSV / JSON**           | Exports the map, territorial results or full parameter/result object.                      |
+| **PNG / CSV / JSON**           | Exports the glass brain, territorial results or full parameter/result object.              |
 
 # 13. Interpretation, performance and limitations
 
@@ -1005,7 +1007,7 @@ universally normal.
 | **Collateral adaptation trajectory**          | Simulation-specific heuristic            | Demonstrates compensation during progressive disease.                                          | Not a biological remodeling law.                   |
 | **Playback 12/24/40 s**                       | Interface choice                         | Supports teaching and observation.                                                             | No biological time meaning.                        |
 | **43-point full /17-point preview curves**    | Performance choice                       | Maintains smooth final curves and responsive interaction.                                      | Preview is temporarily lower resolution.           |
-| **Six painted / eight numerical territories** | Visualization compromise                 | Preserves established brain graphic while retaining VB physiology numerically.                 | VB changes are not visible on the brain map.       |
+| **Territory display** | Eight modelled territories | The glass brain shows six cortical territories. | Use the 3D view to see both VB territories. |
 | **Source fractions by flow tracing** | Explanatory calculation | Conserves source identity through the actual solved directed flows, including external support. | Not a tracer-validated flow territory measurement. |
 
 # Appendix B: Default values and ranges
@@ -1089,7 +1091,7 @@ _Definitions as used in WillisWorks._
 | **Pial collateral**         | Secondary leptomeningeal pathway between distal cortical arterial territories.                                                      |
 | **Source reserve**          | Additional acute inflow capacity above the current resting source flow before substantial pressure drop.                           |
 | **Steal**                   | A fall in a territory’s CBF during vasodilation elsewhere, usually because the recipient is exhausted and shared supply is limited. |
-| **VB territory**            | Left or right vertebrobasilar distal bed; represented numerically but not painted on the cortical brain map.                        |
+| **VB territory**            | Left or right vertebrobasilar distal bed, visible in the 3D view. |
 | **WillisWorks calibration** | A deliberate educational parameter selected for stability or interpretability rather than a universal physiological constant.       |
 
 # References
