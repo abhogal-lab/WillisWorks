@@ -864,21 +864,22 @@ details .body { border-top: 1px solid var(--line); margin-top: 8px; padding-top:
 .atlasSwitch label,.atlasTools label {display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--navy);padding:0 6px;white-space:nowrap;cursor:pointer}
 .atlasSwitch input,.atlasTools input {accent-color:var(--green);margin:0}
 .atlasSwitch button[aria-pressed=true],#atlasPanel button:hover {background:var(--navy);color:white}
-.withAtlas {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(320px,1fr) auto auto;min-height:570px}
+.visual .brain {grid-template-columns:minmax(0,1fr);min-height:570px;grid-template-rows:minmax(0,1fr) auto auto}
 .withAtlas .vesselLegend {display:none}
 .brain.withAtlas.noInset > svg {display:none}
 .brain.withAtlas > svg,.brain.withAtlas > svg * {cursor:pointer}
 .brain.withAtlas > svg {grid-area:1/1;align-self:start;justify-self:end;width:24%;height:auto;max-height:30%;margin-top:42px;border-radius:10px;border:1px solid #d5e0e4;background:#fffffff2;box-shadow:0 3px 12px #17445a10;z-index:2}
 .brain:not(.withAtlas) > svg {grid-area:1/1}
-.brain:not(.withAtlas) {grid-template-rows:minmax(0,1fr) auto auto auto}
-.brain:not(.withAtlas) .vesselLegend {grid-row:2}
-.brain:not(.withAtlas) .legend {grid-row:3}
-.brain:not(.withAtlas) .moyaPanel {grid-row:4}
+.brain:not(.withAtlas) .vesselLegend {grid-area:1/1;align-self:end;justify-self:center;z-index:2;background:#f8fbfced;border-radius:6px;padding:2px 6px;pointer-events:none}
 .brain:not(.withAtlas) #atlasPanel {grid-area:1/1;align-self:start;justify-self:end;z-index:3;display:block;width:28%;aspect-ratio:1;margin-top:7px;padding:0;background:#f7fbfdf5;border-radius:10px;border:1px solid #cadde4;box-shadow:0 3px 12px #17445a15}
 .brain:not(.withAtlas) #atlasStage {height:100%}
 .brain:not(.withAtlas) #atlasPanel > :not(#atlasStage),.brain:not(.withAtlas) #atlasStage > :not(canvas) {display:none}
 #atlasPanel {display:grid;grid-area:1/1;grid-template-rows:auto minmax(0,1fr) auto auto;min-width:0;gap:4px;padding-top:6px}
 .atlasTools,.atlasCut {display:flex;align-items:center;gap:5px}
+.atlasTools {flex-wrap:wrap}
+.atlasTools input {width:16px;height:16px;cursor:pointer}
+.atlasTools label {padding:5px 3px}
+#atlasHint {max-width:100%;white-space:normal;text-align:center}
 .atlasTools label:last-of-type {margin-right:auto}
 .atlasTools label:has(input:disabled) {opacity:.55;cursor:default}
 .vesselLegend {font-size:10px;color:#405d68;margin:0}
@@ -916,7 +917,7 @@ details .body { border-top: 1px solid var(--line); margin-top: 8px; padding-top:
 @media(max-width:540px){
   .visual .head .mapSelect {grid-template-columns:auto minmax(55px,.6fr) auto minmax(85px,1fr)}
   .visual #presetSelect {grid-column:2/-1}
-  .brain.withAtlas {height:auto;grid-template-rows:481px auto auto}
+  .visual .brain {height:auto;grid-template-rows:481px auto auto}
   .simulationPanel .moyaCourses {grid-template-columns:1fr}
   .simulationPanel .moyaCourse {grid-template-columns:50px 1fr auto 1fr}
   .simulationPanel .moyaCourse.duration {grid-template-columns:50px 1fr}
@@ -928,6 +929,8 @@ details .body { border-top: 1px solid var(--line); margin-top: 8px; padding-top:
   .visual .head h2{font-size:11px}
   .atlasSwitch label {font-size:10px;padding:0 3px}
   #paletteButton {padding:5px}
+  .atlasTools {gap:3px;justify-content:center}
+  .atlasTools label:last-of-type {margin-right:0}
   .atlasCut {gap:3px}
   #atlasHint {font-size:9px}
   .atlasSwitch button,#atlasPanel .atlasTools>*{font-size:10px;padding:6px 4px}
@@ -3548,8 +3551,8 @@ const refreshAtlas = (() => {
   brain.insertAdjacentHTML('afterbegin',`
     <section id="atlasPanel" aria-label="Arterial atlas">
       <div class="atlasTools">
-        <label title="Illustrative arteries with simulated flow. Geometry is schematic."><input type="checkbox" id="atlasVessels"> 3D vessels</label>
-        <label title="Show recruited collateral pathways in 3D. This only changes the display."><input type="checkbox" id="atlasCollaterals" checked disabled> Collaterals</label>
+        <label title="Illustrative arteries with simulated flow. Geometry is schematic."><input type="checkbox" id="atlasVessels" checked> 3D vessels</label>
+        <label title="Show recruited collateral pathways in 3D. This only changes the display."><input type="checkbox" id="atlasCollaterals" checked> Collaterals</label>
         <button id="atlasTop">Top</button><button id="atlasReset">Reset 3D</button>
       </div>
       <div id="atlasStage">
@@ -3795,7 +3798,6 @@ const refreshAtlas = (() => {
     $('atlasGlass').setAttribute('aria-pressed',String(!on));
     refresh(currentResult);
     requestDraw(true);
-    scheduleViewerHeightSync();
   }
   function setZoom(z){zoom=clamp(z,.65,3);moveCamera();}
   function setCut(){
@@ -3872,7 +3874,7 @@ const refreshAtlas = (() => {
   $('atlasTop').onclick=()=>{yaw=0;pitch=Math.PI/2;requestDraw(true);};
   $('atlasReset').onclick=()=>{
     yaw=.62;pitch=.68;zoom=1;slice.value=slice.max;setCut();isolate(0);
-    vessels.checked=false;collaterals.disabled=true;refresh(currentResult);
+    vessels.checked=true;collaterals.checked=true;collaterals.disabled=false;refresh(currentResult);
   };
   slice.oninput=setCut;
   new ResizeObserver(()=>requestDraw(true)).observe(canvas);
