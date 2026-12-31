@@ -47,21 +47,17 @@ versus educational calibration.
 
 > **Code-fidelity note:** Numerical constants identified as calibrations or heuristics are listed in Appendix A rather than presented as universal physiological values.
 
-### Choosing a model
-WillisWorks opens in **Classic**. Use the buttons at the top right to switch models. **Switching stops any simulation and restores the Normal state.** Both models use the controls on the left. Hover over a control for a short explanation.
-
-**Classic** groups the circulation into eight territories, with an ACA, MCA, PCA and vertebrobasilar (VB) bed on each side. Use it for staging, time courses, simulations and A/B comparisons. Drag the 3D brain to rotate, scroll to zoom or click the inset to switch to the six cortical territories in the glass brain. The Model panel combines the two VB beds in one row and shows individual values when they differ.
-
-**Regional** shows 30 territories in 3D. Use the right panel to compare branches of the same artery or trace collateral supply. The detailed equations and simulation instructions below describe Classic unless marked otherwise.
-
-**3D vessels** and **Collaterals** control visibility only. To change blood flow, use the arterial and collateral controls on the left.
-
 ## Contents
-
-- [Regional model](#regional-model)
 
 1. [Purpose, scope and learning goals](#1-purpose-scope-and-learning-goals)
 2. [Interface and recommended workflow](#2-interface-and-recommended-workflow)
+   - [Switching models](#switching-models)
+   - [Switching between 2D and 3D](#switching-between-2d-and-3d)
+   - [Regional model](#regional-model)
+     - [Try focal steal](#try-focal-steal)
+   - [Classic workflow](#classic-workflow)
+   - [Teaching controls and Advanced controls](#teaching-controls-and-advanced-controls)
+   - [Reset behavior](#reset-behavior)
 3. [Model architecture](#3-model-architecture)
 4. [Pressure, flow and outflow pressure](#4-pressure-flow-and-outflow-pressure)
 5. [Autoregulation, PaCO₂ and compliance](#5-autoregulation-paco₂-and-compliance)
@@ -77,26 +73,6 @@ WillisWorks opens in **Classic**. Use the buttons at the top right to switch mod
 15. [Appendix B: Default values and ranges](#appendix-b-default-values-and-ranges)
 16. [Appendix C: Glossary](#appendix-c-glossary)
 17. [References](#references)
-
-## Regional model
-
-The same three arterial sources now feed a branching network. Each of the 30 regions regulates its own flow. All start with the same metabolic demand and microvascular resistance limits. Differences in path length, branch resistance and access to pial collaterals can produce different responses downstream of a single stenosis.
-
-### Try focal steal
-
-1. Select **Regional** and click **Try focal steal**. This sets an 80% left M1 narrowing and raises PaCO₂ from 38 to 52 mmHg with leptomeningeal collaterals off.
-2. On the **CO₂ response · ΔCBF** map, compare the left frontal, parietal and occipital MCA regions. Mean left MCA flow rises from 50.0 to 51.7 mL/100 g/min, yet flow falls in the parietal and occipital regions. The default colourbar shows falls in blue and increases in warm colours.
-3. Check **Activate leptos**. Both regions now gain flow during the challenge. Under **Pial exchange**, switch individual connections off to see which routes support each region. Arrows show flow direction. **Share** describes how the model divides available capacity between routes. **Flow** shows the resulting exchange in model units.
-
-![Regional CO₂ response showing focal steal in the left parietal and occipital MCA territories](img/regional.png)
-
-*Before activating leptomeningeal collaterals, the parietal and occipital MCA regions lose 3.8 and 10.1 mL/100 g/min respectively during the CO₂ challenge.*
-
-Click a region or its value to see its arterial supply, pressure drop, reserve and sources of inflow. Press **Esc** to show the whole brain again. **Distal lesion** lets you narrow a single branch. **Export CSV** saves regional measurements, branch flows, pial exchange and settings.
-
-**CO₂ ΔCBF** compares the current flow with the same network at PaCO₂ 38 mmHg. **Pial ΔCBF** compares it with all pial routes closed at the current PaCO₂. Routes carrying less than 0.50 model units still affect perfusion and appear in the table. The 3D view hides these small flows.
-
-Territory masks and estimates of grey matter contact were adapted from the [Digital 3D Brain MRI Arterial Territories Atlas](https://doi.org/10.1038/s41597-022-01923-0) © 2021 The Johns Hopkins University, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The vessel paths are schematic.
 
 # 1. Purpose, scope and learning goals
 
@@ -147,13 +123,48 @@ angiography or clinical examination.
 
 # 2. Interface and recommended workflow
 
-_The interface is organized around interventions on the left, a visual map and simulations in the centre, and numerical interpretation on the right._
+The left panel controls the circulation, the centre shows the brain and the right panel shows the results. Hover over a control for a short explanation.
 
-![Figure 1. Organization of the interface. Output calculations are expressed in the Model, Staging and Dynamics tabs.](img/figure1.png)
+## Switching models
 
-*Figure 1. Organization of the interface. Output calculations are expressed in the Model, Staging and Dynamics tabs.*
+Use **Classic** or **Regional** at the top right of the dashboard. **Switching models stops any simulation and restores the Normal state.** Both models use the controls on the left.
 
-## A practical workflow
+- **Classic** opens by default. It groups the circulation into eight territories, with an ACA, MCA, PCA and vertebrobasilar (VB) bed on each side. Choose Classic for staging, time courses, simulations and A/B comparisons.
+- **Regional** shows 30 territories in 3D. The right panel changes to **Regional values** and **Pial exchange** so you can compare branches of the same artery and trace collateral supply.
+
+The detailed equations and simulation instructions in this manual describe Classic unless marked otherwise.
+
+## Switching between 2D and 3D
+
+In Classic, select **Glass brain** above the map for the 2D view or **3D territories** to return to the 3D view. With **Inset** checked, click the smaller brain to swap views. You can also drag the 3D inset to rotate it while keeping the glass brain in focus. **Changing views preserves the current simulation.**
+
+![Figure 1. Classic with the 2D glass brain, the 3D inset and the model selector at the top right.](img/figure1.png)
+
+*Figure 1. The ICA collateral steal preset in Classic. The glass brain shows the six cortical territories and flow through the Circle of Willis. The 3D view also includes both VB territories.*
+
+Drag the 3D brain to rotate and scroll to zoom. **3D vessels** and **Collaterals** control visibility only. To change blood flow, use the arterial and collateral controls on the left.
+
+## Regional model
+
+The same three arterial sources now feed a branching network. Each of the 30 regions regulates its own flow. All start with the same metabolic demand and microvascular resistance limits. Differences in path length, branch resistance and access to pial collaterals can produce different responses downstream of a single stenosis.
+
+### Try focal steal
+
+1. Click **Regional** at the top right, then select **Try focal steal**. This sets an 80% left M1 narrowing and raises PaCO₂ from 38 to 52 mmHg with leptomeningeal collaterals off.
+2. On the **CO₂ response · ΔCBF** map, compare the left frontal, parietal and occipital MCA regions. Mean left MCA flow rises from 50.0 to 51.7 mL/100 g/min, yet flow falls in the parietal and occipital regions. The default colourbar shows falls in blue and increases in warm colours.
+3. Check **Activate leptos**. Both regions now gain flow during the challenge. Under **Pial exchange**, switch individual connections off to see which routes support each region. Arrows show flow direction. **Share** describes how the model divides available capacity between routes. **Flow** shows the resulting exchange in model units.
+
+![Regional CO₂ response showing focal steal in the left parietal and occipital MCA territories](img/regional.png)
+
+*Before activating leptomeningeal collaterals, the parietal and occipital MCA regions lose 3.8 and 10.1 mL/100 g/min respectively during the CO₂ challenge.*
+
+Click a region or its value to see its arterial supply, pressure drop, reserve and sources of inflow. Press **Esc** to show the whole brain again. **Distal lesion** lets you narrow a single branch. **Export CSV** saves regional measurements, branch flows, pial exchange and settings.
+
+**CO₂ ΔCBF** compares the current flow with the same network at PaCO₂ 38 mmHg. **Pial ΔCBF** compares it with all pial routes closed at the current PaCO₂. Routes carrying less than 0.50 model units still affect perfusion and appear in the table. The 3D view hides these small flows.
+
+Territory masks and estimates of grey matter contact were adapted from the [Digital 3D Brain MRI Arterial Territories Atlas](https://doi.org/10.1038/s41597-022-01923-0) © 2021 The Johns Hopkins University, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The vessel paths are schematic.
+
+## Classic workflow
 > **1.** Start from Restore defaults. Confirm PaCO₂ 38 mmHg, MAP 90 mmHg
 > and symmetric territorial flow.
 >
@@ -423,9 +434,11 @@ may produce steal [8].
 
 _Steal becomes prominent when donor vasodilation reduces pressure across functioning collateral routes; finite feeder reserve can amplify the loss._
 
-![Figure 4. A vasoactive stimulus leads to vascular steal in the left territories due exhausted reserve and competition for limited inflow supply.](img/figure4.gif)
+[![Figure 4. Preview of changing arterial supply, collateral recruitment and Suzuki progression.](img/figure4.gif)](https://abhogal-lab.github.io/WillisWorks/demo2.mp4)
 
-*Figure 4. A vasoactive stimulus leads to vascular steal in the left territories due to competition for limited inflow supply.*
+*Figure 4. Selected scenes from the demonstration. Follow the changes in perfusion and collateral supply as arterial narrowing progresses. The second example shows Suzuki progression in the 3D and glass brain views.*
+
+[Watch the full demonstration (MP4, 1 min 08 s)](https://abhogal-lab.github.io/WillisWorks/demo2.mp4)
 
 ## Why finite source reserve was added
 With fixed-pressure sources and purely linear proximal resistance,
