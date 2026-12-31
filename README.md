@@ -1,6 +1,6 @@
 ---
 title: "WillisWorks User and Physiological Model Manual"
-version: "2.0"
+version: "2.5"
 date: "December 2026"
 authors:
   - "Alex A. Bhogal"
@@ -22,13 +22,13 @@ license: "GPL-3.0-or-later"
 
 [![Launch WillisWorks](https://img.shields.io/badge/Launch-WillisWorks-16856d?style=for-the-badge)](https://abhogal-lab.github.io/WillisWorks/index.html)
 
-**New in 2.0** · WillisWorks opens in **3D territories**. Drag to rotate, scroll to zoom, or click the inset to switch to **Glass brain**. Turn on **3D vessels** to see simulated blood flow through the arteries and active collateral pathways.
+**New in 2.5** · Switch from **Classic** to [**Regional**](#regional-model) to explore 30 arterial territories. Try an M1 stenosis and see how flow can fall in one branch while increasing in another.
 
 [![Star me if you like me](https://img.shields.io/github/stars/abhogal-lab/WillisWorks?style=for-the-badge&logo=github&label=Star%20me%20if%20you%20like%20me&color=16856d)](https://github.com/abhogal-lab/WillisWorks)
 
 ## User and Physiological Model Manual
 
-**Version 2.0 · December 2026**<br>
+**Version 2.5 · December 2026**<br>
 Interactive cerebral hemodynamics teaching simulator  
 Software conceptualized by **Alex A. Bhogal** and **Markus Fahlström** with some help from our intern **openAI**
 
@@ -40,22 +40,25 @@ WillisWorks is a transparent conceptual laboratory for exploring how arterial an
 
 ## How to use this manual
 This document is both a user guide and a model specification. It follows
-the equations and constants implemented in WillisWorks v2.0. The goal
+the equations and constants implemented in WillisWorks 2.5. The goal
 is to let a reader understand what each control changes, why an output
 moves, and which parts of that response are established physiology
 versus educational calibration.
 
 > **Code-fidelity note:** Numerical constants identified as calibrations or heuristics are listed in Appendix A rather than presented as universal physiological values.
 
-### Model description
-The numerical model contains eight tissue beds: bilateral ACA, MCA, PCA
-and vertebrobasilar (VB) territories. The 3D view shows all eight territories.
-The glass brain shows the six cortical territories. The Model panel combines L VB and R VB into one
-full-width row and shows their individual values when they differ. Staging,
-Dynamics, timelines, comparison tables and exports retain the two distinct
-VB beds.
+### Choosing a model
+WillisWorks opens in **Classic**. Use the buttons at the top right to switch models. **Switching stops any simulation and restores the Normal state.** Both models use the controls on the left. Hover over a control for a short explanation.
+
+**Classic** groups the circulation into eight territories, with an ACA, MCA, PCA and vertebrobasilar (VB) bed on each side. Use it for staging, time courses, simulations and A/B comparisons. Drag the 3D brain to rotate, scroll to zoom or click the inset to switch to the six cortical territories in the glass brain. The Model panel combines the two VB beds in one row and shows individual values when they differ.
+
+**Regional** shows 30 territories in 3D. Use the right panel to compare branches of the same artery or trace collateral supply. The detailed equations and simulation instructions below describe Classic unless marked otherwise.
+
+**3D vessels** and **Collaterals** control visibility only. To change blood flow, use the arterial and collateral controls on the left.
 
 ## Contents
+
+- [Regional model](#regional-model)
 
 1. [Purpose, scope and learning goals](#1-purpose-scope-and-learning-goals)
 2. [Interface and recommended workflow](#2-interface-and-recommended-workflow)
@@ -74,6 +77,26 @@ VB beds.
 15. [Appendix B: Default values and ranges](#appendix-b-default-values-and-ranges)
 16. [Appendix C: Glossary](#appendix-c-glossary)
 17. [References](#references)
+
+## Regional model
+
+The same three arterial sources now feed a branching network. Each of the 30 regions regulates its own flow. All start with the same metabolic demand and microvascular resistance limits. Differences in path length, branch resistance and access to pial collaterals can produce different responses downstream of a single stenosis.
+
+### Try focal steal
+
+1. Select **Regional** and click **Try focal steal**. This sets an 80% left M1 narrowing and raises PaCO₂ from 38 to 52 mmHg with leptomeningeal collaterals off.
+2. On the **CO₂ response · ΔCBF** map, compare the left frontal, parietal and occipital MCA regions. Mean left MCA flow rises from 50.0 to 51.7 mL/100 g/min, yet flow falls in the parietal and occipital regions. The default colourbar shows falls in blue and increases in warm colours.
+3. Check **Activate leptos**. Both regions now gain flow during the challenge. Under **Pial exchange**, switch individual connections off to see which routes support each region. Arrows show flow direction. **Share** describes how the model divides available capacity between routes. **Flow** shows the resulting exchange in model units.
+
+![Regional CO₂ response showing focal steal in the left parietal and occipital MCA territories](img/regional.png)
+
+*Before activating leptomeningeal collaterals, the parietal and occipital MCA regions lose 3.8 and 10.1 mL/100 g/min respectively during the CO₂ challenge.*
+
+Click a region or its value to see its arterial supply, pressure drop, reserve and sources of inflow. Press **Esc** to show the whole brain again. **Distal lesion** lets you narrow a single branch. **Export CSV** saves regional measurements, branch flows, pial exchange and settings.
+
+**CO₂ ΔCBF** compares the current flow with the same network at PaCO₂ 38 mmHg. **Pial ΔCBF** compares it with all pial routes closed at the current PaCO₂. Routes carrying less than 0.50 model units still affect perfusion and appear in the table. The 3D view hides these small flows.
+
+Territory masks and estimates of grey matter contact were adapted from the [Digital 3D Brain MRI Arterial Territories Atlas](https://doi.org/10.1038/s41597-022-01923-0) © 2021 The Johns Hopkins University, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The vessel paths are schematic.
 
 # 1. Purpose, scope and learning goals
 
@@ -156,14 +179,13 @@ _The interface is organized around interventions on the left, a visual map and s
 > **8.** Run a time-resolved simulation only after understanding the
 > corresponding static state.
 
-## Teaching controls and Advanced model
+## Teaching controls and Advanced controls
 Teaching controls expose interventions that are easy to discuss
 anatomically: lesions, PaCO₂, communicating arteries, CoW variants,
 leptomeningeal pathways, bypass, metabolic interpretation and
-autoregulation. Advanced model exposes pressure, source reserve,
+autoregulation. Advanced controls expose pressure, source reserve,
 compliance, venous physiology, rheology, geometry, oxygen exchange and
-NVC parameters. Both modes modify the same underlying
-state; switching modes does not reset the model.
+NVC parameters. Switching between these control panels preserves the current state.
 
 ## Reset behavior
 |                                  |                                                                                                                                                   |
@@ -225,8 +247,8 @@ _Flow follows pressure gradients through a conductance network; territory-specif
 
 ## Conservation and nodal pressure
 Each segment has hydraulic resistance R and conductance G = 1/R. At
-every free node, inflow and outflow sum to zero. The resulting linear
-system is solved for nodal pressures.
+every free node, inflow and outflow sum to zero. When resistance depends
+on flow, the solver updates pressure and resistance together.
 
 **Core network equations**
 
@@ -257,33 +279,29 @@ CPPt = Pdistal,t − Pout,t
 ```
 
 ## Stenosis and near-occlusion
-The slider specifies focal **diameter reduction**, with area reduction calculated
-from the square of the remaining diameter. Added resistance is small for mild
-narrowing and rises steeply for severe narrowing. The lesion is represented by
-a short-segment viscous term plus a separation-loss term linearized at a
-reference flow:
+The slider specifies focal **diameter reduction**. In both models the pressure
+loss depends on how much the vessel narrows and how much blood passes
+through it. A viscous loss through the tapered lumen increases with flow.
+The additional separation loss increases with the square of flow.
 
 ```text
 s = percent diameter narrowing / 100
-d = max(1 − s, 0.025)
-a = d²
-Rviscous = 0.0004 · (d⁻⁴ − 1)
-Rseparation = 0.0004 · [(1 − a) / a]²
-Rlesion = Rviscous + Rseparation
+u = 1 / max(1 − s, 0.005)
+Rviscous = 0.2496 · (u + u² + u³ − 3) / 152
+B = 0.0004 · (u² − 1)² / Qref
+k · ΔP = (Rbase + Rviscous) · Q + B · Q · |Q|
 ```
 
-The coefficients are educational calibrations for a focal lesion, not fitted
-patient measurements. The 2.5% residual-diameter floor makes the 100% endpoint
-**near-occlusion**, not complete disconnection. By contrast, an absent ACom or
-PCom is exactly disconnected.
+Classic uses a reference flow (Qref) of 50 normalized units per downstream
+bed. Regional scales the reference to the tissue volume supplied. A 0.5%
+residual diameter keeps the 100% slider endpoint at **near-occlusion**.
+If both lesion controls target the same segment, the larger narrowing applies once.
 
-At MAP 90, ICP 10, PaCO₂ 38, default CoW capacities, no leptos or bypass, and
-normal autoregulation, a unilateral ICA lesion leaves approximately 99%, 97%,
-77% and 57% of the reference dilatory span at 32%, 50%, 70% and 75% narrowing
-in the ipsilateral MCA bed. Reserve falls below 1% near 83% ICA narrowing or
-81% isolated M1 narrowing. These are reproducible model outputs, not clinical
-cutoffs. The previous mapping exhausted this reserve near 30% ICA narrowing
-and has been replaced.
+In Classic at the default settings, a unilateral ICA lesion leaves about
+98%, 94%, 71% and 54% of the ipsilateral MCA's reference dilatory span at
+32%, 50%, 70% and 75% narrowing. Reserve falls below 1% near 85% ICA
+narrowing or 81% isolated M1 narrowing. These values depend on the
+simulator settings and have no diagnostic significance.
 
 Clinical measurements associate severe stenosis with reduced reactivity
 ([Puz et al., 2016](https://pubmed.ncbi.nlm.nih.gov/27591061/)), but stenosis
@@ -345,8 +363,8 @@ The pressure-only reference is scaled by the flow required to support
 metabolic demand at a preferred OEF of 0.40. Neural activation increases
 both represented demand and a feed-forward flow request; NVC efficiency
 and endothelial function determine how strongly the flow component is
-expressed [9–12,21]. Parameters can be modified under the Advanced Model 
-controls (Oxygen, capillaries & neurovascular coupling).
+expressed [9–12,21]. These parameters are under **Advanced controls**
+in **Oxygen, capillaries & neurovascular coupling**.
 
 **Metabolic targeting**
 
@@ -372,8 +390,8 @@ reported midpoint of the human response.
 S(PaCO₂) = 1 / {1 + exp[−(PaCO₂−38)/6]}
 Fraw = 0.55 + 0.90S
 FCO₂ = Fraw / Fraw(38)
-Tone request = (FCO₂ − 1) · endothelial function · stiffness
-efficiency
+Gain = 1.15 × 0.65 below 38 mmHg, 1.15 otherwise
+Tone request = (FCO₂ − 1) · endothelial function · stiffness efficiency · Gain
 CBFtarget,acute = CBFtarget · (1 + Tone request)
 ```
 
@@ -382,6 +400,8 @@ resistance toward Rmin and weakens constrictor-side controller gain.
 This allows the upper pressure limit to move or become more
 pressure-passive instead of remaining fixed near MAP 150 mmHg.
 Hypocapnia lowers the acute flow target and increases arteriolar tone.
+In both models, lowering PaCO₂ from 38 to 28 mmHg in **Normal** reduces
+mean CBF from 50.0 to 38.5 mL/100 g/min.
 The structural minimum resistance remains accessible to pressure regulation;
 the lower flow target can therefore be maintained at a lower perfusion pressure.
 The upper knee also changes when the remaining constrictor headroom is used.
@@ -456,8 +476,8 @@ The complete-circle teaching defaults now set ACom capacity to 90% and both
 PCom capacities to 85%. This makes resting cross-feed and its loss under a
 strong CO₂ challenge visible in severe ICA disease. The **ICA collateral
 steal** preset uses 85% left ICA narrowing, PaCO₂ 52 mmHg and slightly more
-open communicating routes. In the default model, its left MCA flow falls
-from about 47 to 34 mL/100 g/min while right MCA flow rises from 50 to 71.
+open communicating routes. In Classic, left MCA flow falls
+from about 50 to 39 mL/100 g/min while right MCA flow rises from 50 to 71.
 Left PCom support and basilar contribution to left MCA both decline. These
 are intentionally illustrative outputs, not patient-specific predictions.
 In an [ASL challenge study of symptomatic ICA disease](https://pubmed.ncbi.nlm.nih.gov/30389512/),
@@ -484,7 +504,7 @@ Rcommunicating(c) = 0.16 + 20(1−c)²
 Qcommunicating = k(Pdonor − Precipient) / Rcommunicating
 ```
 
-## Leptomeningeal recruitment
+## Leptomeningeal recruitment in Classic
 Pial templates link ACA–MCA, MCA–PCA and a weaker ACA–PCA route in each
 hemisphere. The transhemispheric option adds an ACA bridge. Conductance
 is recruited from the resting distal pressure difference, consistent
@@ -495,12 +515,17 @@ universal measured threshold [22,23].
 
 ```text
 Recruitment = smoothstep[(|ΔPrest| − 3.5 mmHg) / 12 mmHg]
-Rpial = edge factor · [0.42 + 10(1−capacity)²]
-Edge factors: ACA–MCA 1.00; MCA–PCA 1.10; ACA–PCA 2.50; trans-ACA
-1.35
+Opening = smoothstep[(capacity − 0.01) / 0.09]
+Rpial = edge factor · [0.42 + 10(1−capacity)²] / Opening
+Edge factors   ACA–MCA 1.00, MCA–PCA 1.10, ACA–PCA 2.50, trans-ACA 1.35
 ```
 
-## Fixed acute conductance and the 35/65 split
+The connection stays closed at or below 1% recruited capacity and opens
+gradually up to 10%. In Regional, recruitment depends on how much the resting
+pressure difference exceeds the healthy difference for each pair. The model
+shares capacity by grey matter contact or equally, as selected in **Pial exchange**.
+
+## Fixed acute conductance and the 35/65 split in Classic
 In an acute PaCO₂ challenge, a vessel recruited at rest should not
 disappear instantly because the pressure gradient changes. The model
 therefore retains 35% of established resting pial flow and lets 65%
@@ -516,12 +541,23 @@ Qpial,acute = 0.35Qpial,rest + 0.65 · kΔPacute/Rpial
 > **Teaching calibration** The 3.5-mmHg onset, 12-mmHg recruitment span, edge weights and 35/65 split were selected for stable, interpretable rescue and redistribution. They are not universal human thresholds.
 
 ## EC–IC bypass
-Bypass adds an external distal pressure source, strongest to the MCA bed
-and weaker to ipsilateral ACA and PCA beds. At default hyperemia, the
-source pressure is approximately MAP−2 mmHg. Resistance weights are
-0.34/potency for MCA, 0.94/potency for ACA and 1.02/potency for PCA. VB
-beds are not supplied. This is a teaching model of functional pressure
-support, not a graft-flow or surgical-outcome calculation [30].
+Both models add an external pressure source at approximately MAP−2 mmHg.
+Support is strongest for the MCA, with smaller contributions to the
+ipsilateral ACA and PCA. The bypass does not supply the VB beds.
+
+Start at **50% potency**. Green (0–70%) illustrates low-flow support.
+Amber (71–100%) lets you explore how much additional support a larger
+effect would require. The colours describe teaching settings. The pressure
+difference across the graft also determines how much blood it delivers.
+Estimated mL/min values assume 1.4 kg of tissue. With two grafts, the
+percentage below the slider shows their combined share of inflow.
+
+For slider fraction t, the conductance multiplier is
+`g = 0.12t + 0.18[max(0, t − 0.70)/0.30]²`. A zero setting closes the
+graft. Otherwise the resistance weights are 0.34/g for MCA, 0.94/g for
+ACA and 1.02/g for PCA. Regional divides each group's conductance among
+its cortical recipients by tissue volume. The model cannot predict an
+individual surgical outcome [30].
 
 # 8. Rheology, geometry and venous physiology
 
@@ -893,7 +929,7 @@ _A plausible output is a model prediction under its assumptions, not evidence th
 
 # Appendix A: Assumption register and rationale
 
-_A systematic audit of defaults, formulas, thresholds and structural choices implemented in v21j._
+_Defaults, formulas, thresholds and structural choices for Classic in version 2.5._
 
 The tables below distinguish physiological principles from reduced
 abstractions and WillisWorks-specific calibrations. “Why chosen”
@@ -928,9 +964,9 @@ universally normal.
 |                                       |                                          |                                                                                |                                                                    |
 |---------------------------------------|------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------|
 | **Implementation**                    | **Status**                               | **Why chosen / link to physiology**                                            | **Limit or sensitivity**                                           |
-| **Focal diameter lesion law** | Teaching calibration | Uses remaining diameter to the fourth power and squared relative area loss, with coefficients 0.0004 each. | Coefficients represent a short focal lesion at reference flow; not a patient-specific stenosis-to-pressure conversion. |
-| **Residual diameter floor 2.5%** | Numerical regularization | Keeps the near-occlusion endpoint finite. | 100% on the slider is not exact arterial disconnection. |
-| **Separation loss at reference flow** | Reduced-order heuristic | Adds a sharp increase as residual area shrinks. | Linearized loss; no beat-resolved inertial or turbulence calculation. |
+| **Focal diameter lesion law** | Teaching calibration | Combines viscous loss through a taper and flow-dependent separation loss. | Coefficients represent a short focal lesion. |
+| **Residual diameter floor 0.5%** | Numerical regularization | Keeps the near-occlusion endpoint finite. | Some residual flow remains at 100%. |
+| **Separation loss** | Reduced-order heuristic | The magnitude of the loss grows with flow squared. | The model does not resolve turbulent jets. |
 | **R∝μL/D⁴**                           | Established relation used as abstraction | Preserves the dominant geometry dependence of laminar tube flow.               | Cerebral networks are branching, compliant and nonuniform.         |
 | **38-μm representative microvessel**  | Teaching calibration                     | Places the apparent-viscosity function in a small-vessel regime [16].        | One diameter cannot represent arterioles, capillaries and venules. |
 | **Pressure strain coefficient 0.035** | Heuristic wall-mechanics coupling        | Adds modest pressure-dependent calibre within the calibrated CPP range without creating a second passive tail beyond the active limits. | Not a measured pressure–area curve; the CPP clamp is a structural model choice. |
@@ -1014,7 +1050,7 @@ universally normal.
 
 _Startup settings in the current source. Percentages are relative model scales unless otherwise stated._
 
-## B1. Core and Advanced model
+## B1. Core and Advanced controls
 |                                 |             |                     |                  |
 |---------------------------------|-------------|---------------------|------------------|
 | **Parameter**                   | **Default** | **Range / choices** | **Unit or note** |
@@ -1054,7 +1090,7 @@ _Startup settings in the current source. Percentages are relative model scales u
 | **Lepto pattern**           | Ipsilateral | Ipsilateral ACA–MCA–PCA; transhemispheric ACA bridge                              |
 | **Lepto strength**          | 65%         | 0–100%                                                                            |
 | **L/R EC–IC bypass**        | Off         | Off/on                                                                            |
-| **Bypass potency**          | 100%        | 0–100%                                                                            |
+| **Bypass potency**          | 50%         | 0–70% low-flow examples, 71–100% stronger support demonstrations                     |
 | **Metabolic model**         | Classic     | Classic; Flow–diffusion                                                           |
 | **Autoregulation**          | On          | On/off                                                                            |
 
@@ -1238,4 +1274,4 @@ of chronic cerebral ischemia. AJNR Am J Neuroradiol. 2009;30:876–884.
 flow response to step changes in end-tidal PCO₂ and PO₂ in humans. J
 Appl Physiol. 1996;81:1084–1095. [doi:10.1152/jappl.1996.81.3.1084](https://doi.org/10.1152/jappl.1996.81.3.1084).
 
-*End of manual · WillisWorks v21j · July 2026*
+*End of manual · WillisWorks 2.5 · December 2026*
