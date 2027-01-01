@@ -789,9 +789,11 @@ opens the Autoregulation curve once as the most relevant starting view
 but does not lock the user to it.
 
 ## Suzuki progression
-![Figure 6. Normalized Suzuki anchor functions. Continuous trajectories interpolate between these grade anchors.](img/figure6_low.gif)
+[![Figure 6. Glass brain and 3D views of simulated Suzuki progression.](img/figure6_low.gif)](https://abhogal-lab.github.io/WillisWorks/suzuki.mp4)
 
-*Figure 6. Normalized Suzuki anchor functions. Continuous trajectories interpolate between these grade anchors.*
+*Figure 6. Follow the changing collateral pathways as the simulated Suzuki grade advances. During the CO₂ challenge, compare the perfusion response in the two hemispheres.*
+
+[Watch the full Suzuki progression video (MP4, 44 s)](https://abhogal-lab.github.io/WillisWorks/suzuki.mp4)
 
 Moyamoya disease involves progressive terminal ICA steno-occlusion and
 evolving basal, posterior and external collateral pathways. Suzuki and
